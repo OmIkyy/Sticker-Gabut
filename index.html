@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker Collection — Black Hoodie Series</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0e;
+            --card: #141419;
+            --card-hover: #1c1c24;
+            --border: #25252f;
+            --fg: #f0ece4;
+            --muted: #7d7a8c;
+            --accent-warm: #f25c3a;
+            --accent-cool: #00d4aa;
+            --pink: #e84a8a;
+            --yellow: #f5c842;
+            --green: #3ddc84;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === Atmosfer latar === */
+        .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.15;
+            animation: blobDrift 14s ease-in-out infinite alternate;
+        }
+        .b1 { width: 550px; height: 550px; background: var(--accent-warm); top: -12%; left: -6%; }
+        .b2 { width: 450px; height: 450px; background: var(--accent-cool); bottom: -8%; right: -4%; animation-delay: -5s; }
+        .b3 { width: 380px; height: 380px; background: var(--pink); top: 45%; left: 40%; animation-delay: -9s; opacity: 0.08; }
+        .b4 { width: 300px; height: 300px; background: var(--yellow); top: 10%; right: 15%; animation-delay: -3s; opacity: 0.07; }
+        @keyframes blobDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, -25px) scale(1.12); }
+        }
+
+        .noise {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 128px 128px;
+        }
+
+        .container { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 40px 20px 80px; }
+
+        /* === Header === */
+        header { text-align: center; margin-bottom: 56px; animation: fadeUp 0.8s ease-out both; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, rgba(242,92,58,0.12), rgba(0,212,170,0.12));
+            border: 1px solid rgba(242,92,58,0.2);
+            color: var(--fg); font-size: 12px; font-weight: 600;
+            padding: 6px 18px; border-radius: 999px; margin-bottom: 20px;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); animation: pulse 1.5s ease-in-out infinite; }
+        .hero-badge .dot2 { background: var(--accent-cool); animation-delay: 0.5s; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+        header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+            font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 14px;
+        }
+        header h1 .warm { background: linear-gradient(135deg, var(--accent-warm), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        header h1 .cool { background: linear-gradient(135deg, var(--accent-cool), #42a5f5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        header p { color: var(--muted); font-size: 16px; max-width: 540px; margin: 0 auto; line-height: 1.6; }
+
+        /* === Navigasi Pack === */
+        .pack-nav {
+            display: flex; justify-content: center; gap: 8px;
+            margin-bottom: 44px; animation: fadeUp 0.8s ease-out 0.15s both;
+            flex-wrap: wrap;
+        }
+        .pack-nav button {
+            padding: 10px 24px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--card); color: var(--muted); font-family: 'Outfit', sans-serif;
+            font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .pack-nav button:hover { background: var(--card-hover); color: var(--fg); }
+        .pack-nav button.active-warm { background: rgba(242,92,58,0.15); border-color: rgba(242,92,58,0.4); color: var(--accent-warm); }
+        .pack-nav button.active-cool { background: rgba(0,212,170,0.12); border-color: rgba(0,212,170,0.35); color: var(--accent-cool); }
+        .pack-nav button .count {
+            background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 6px; font-size: 11px;
+        }
+
+        /* === Bagian Pack === */
+        .pack-section { margin-bottom: 64px; }
+        .pack-section.hidden { display: none; }
+
+        .pack-header {
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 24px; padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .pack-header .icon-wrap {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .pack-header .icon-wrap.warm { background: rgba(242,92,58,0.15); color: var(--accent-warm); }
+        .pack-header .icon-wrap.cool { background: rgba(0,212,170,0.12); color: var(--accent-cool); }
+        .pack-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px; font-weight: 700; letter-spacing: -0.5px;
+        }
+        .pack-header .meta { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+        /* === Grid === */
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        /* === Kartu Stiker === */
+        .sticker-card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            overflow: hidden; cursor: pointer; position: relative;
+            transition: transform 0.4s cubic-bezier(.22,.68,0,1.3), box-shadow 0.4s ease, border-color 0.3s ease;
+            animation: cardIn 0.55s ease-out both;
+        }
+        .sticker-card:hover { transform: translateY(-6px) scale(1.025); }
+        .sticker-card:active { transform: translateY(-2px) scale(0.97); }
+
+        @keyframes cardIn { from { opacity: 0; transform: translateY(35px) scale(0.93); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        .sticker-card .img-wrap {
+            width: 100%; aspect-ratio: 1; overflow: hidden; position: relative; background: #0e0e14;
+        }
+        .sticker-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .sticker-card:hover .img-wrap img { transform: scale(1.06); }
+
+        .sticker-card .idx {
+            position: absolute; top: 8px; left: 8px;
+            width: 26px; height: 26px; border-radius: 7px;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 700; color: var(--muted);
+        }
+
+        .sticker-card .info { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+        .sticker-card .info .txt { font-weight: 600; font-size: 14px; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sticker-card .info .copy-btn {
+            width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--muted); font-size: 11px; cursor: pointer; transition: all 0.25s ease;
+        }
+        .sticker-card .info .copy-btn:hover { color: #fff; }
+
+        /* Warna hover per pack */
+        .pack-warm .sticker-card:hover { box-shadow: 0 16px 45px rgba(0,0,0,0.4), 0 0 25px rgba(242,92,58,0.15); border-color: rgba(242,92,58,0.3); }
+        .pack-warm .sticker-card:hover .copy-btn { background: var(--accent-warm); border-color: var(--accent-warm); }
+
+        .pack-cool .sticker-card:hover { box-shadow: 0 16px 45px rgba(0,0,0,0.4), 0 0 25px rgba(0,212,170,0.15); border-color: rgba(0,212,170,0.3); }
+        .pack-cool .sticker-card:hover .copy-btn { background: var(--accent-cool); border-color: var(--accent-cool); color: #000; }
+
+        /* === Lightbox === */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(0,0,0,0.88); backdrop-filter: blur(24px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+        }
+        .lightbox.active { opacity: 1; pointer-events: all; }
+        .lightbox .lb-inner {
+            position: relative; max-width: 400px; width: 88%;
+            transform: scale(0.85); transition: transform 0.4s cubic-bezier(.22,.68,0,1.3);
+        }
+        .lightbox.active .lb-inner { transform: scale(1); }
+        .lightbox .lb-inner img {
+            width: 100%; border-radius: 18px;
+            border: 2px solid var(--border);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+        }
+        .lightbox .lb-text {
+            text-align: center; margin-top: 14px;
+            font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700;
+        }
+        .lightbox .lb-close {
+            position: absolute; top: -14px; right: -14px;
+            width: 38px; height: 38px; border-radius: 50%;
+            background: var(--card); border: 1px solid var(--border);
+            color: var(--fg); font-size: 14px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; z-index: 10;
+        }
+        .lightbox .lb-close:hover { background: var(--accent-warm); border-color: var(--accent-warm); transform: rotate(90deg); }
+
+        /* === Toast === */
+        .toast {
+            position: fixed; bottom: 28px; left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: var(--card); border: 1px solid var(--border);
+            color: var(--fg); padding: 11px 22px; border-radius: 11px;
+            font-size: 13px; font-weight: 600; z-index: 999;
+            pointer-events: none; opacity: 0;
+            transition: all 0.4s cubic-bezier(.22,.68,0,1.3);
+            backdrop-filter: blur(14px); box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast i { color: var(--green); }
+
+        /* === Counter statistik === */
+        .stats-bar {
+            display: flex; justify-content: center; gap: 32px;
+            margin-bottom: 44px; animation: fadeUp 0.8s ease-out 0.25s both;
+            flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-item .num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px; font-weight: 800; letter-spacing: -1px;
+        }
+        .stat-item .num.warm-c { color: var(--accent-warm); }
+        .stat-item .num.cool-c { color: var(--accent-cool); }
+        .stat-item .num.total-c { color: var(--fg); }
+        .stat-item .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* === Footer === */
+        footer {
+            text-align: center; margin-top: 40px; padding-top: 28px;
+            border-top: 1px solid var(--border); color: var(--muted);
+            font-size: 13px; animation: fadeUp 0.8s ease-out 1s both;
+        }
+
+        /* === Responsif === */
+        @media (max-width: 640px) {
+            .sticker-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .container { padding: 24px 12px 60px; }
+            .pack-header h2 { font-size: 18px; }
+            .stats-bar { gap: 20px; }
+            .stat-item .num { font-size: 22px; }
+            .pack-nav button { padding: 8px 16px; font-size: 13px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob b4"></div>
+    </div>
+    <div class="noise"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Preview stiker">
+        <div class="lb-inner">
+            <button class="lb-close" id="lbClose" aria-label="Tutup"><i class="fas fa-times"></i></button>
+            <img id="lbImg" src="" alt="Preview">
+            <div class="lb-text" id="lbText"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+    <div class="container">
+        <header>
+            <div class="hero-badge">
+                <span class="dot"></span> Sticker Collection <span class="dot dot2"></span>
+            </div>
+            <h1><span class="warm">Pack 1</span> &amp; <span class="cool">Pack 2</span></h1>
+            <p>Dua koleksi stiker ekspresi karakter hoodie hitam — total 32 stiker unik, klik untuk preview, salin teks sekali klik.</p>
+        </header>
+
+        <!-- Statistik -->
+        <div class="stats-bar">
+            <div class="stat-item"><div class="num warm-c">16</div><div class="lbl">Pack 1</div></div>
+            <div class="stat-item"><div class="num cool-c">16</div><div class="lbl">Pack 2</div></div>
+            <div class="stat-item"><div class="num total-c">32</div><div class="lbl">Total Stiker</div></div>
+        </div>
+
+        <!-- Navigasi tab -->
+        <nav class="pack-nav" aria-label="Pilih pack">
+            <button class="active-warm" data-target="all"><i class="fas fa-layer-group"></i> Semua <span class="count">32</span></button>
+            <button data-target="pack1"><i class="fas fa-fire"></i> Pack 1 <span class="count">16</span></button>
+            <button data-target="pack2"><i class="fas fa-snowflake"></i> Pack 2 <span class="count">16</span></button>
+        </nav>
+
+        <!-- Pack 1 -->
+        <section class="pack-section pack-warm" id="pack1">
+            <div class="pack-header">
+                <div class="icon-wrap warm"><i class="fas fa-fire"></i></div>
+                <h2>Expressive Pack</h2>
+                <span class="meta">16 stiker</span>
+            </div>
+            <div class="sticker-grid" id="grid1"></div>
+        </section>
+
+        <!-- Pack 2 -->
+        <section class="pack-section pack-cool" id="pack2">
+            <div class="pack-header">
+                <div class="icon-wrap cool"><i class="fas fa-snowflake"></i></div>
+                <h2>Colorful Pack</h2>
+                <span class="meta">16 stiker</span>
+            </div>
+            <div class="sticker-grid" id="grid2"></div>
+        </section>
+
+        <footer>
+            <p>Dibuat dengan <i class="fas fa-heart" style="color:var(--pink)"></i> — Sticker Collection Viewer</p>
+        </footer>
+    </div>
+
+    <script>
+        /* =========================================
+           Data stiker untuk kedua pack
+           ========================================= */
+        const PACK1_URL = "https://z-cdn-media.chatglm.cn/files/37e45d67-40ab-4c3a-9a6d-01aa3af0b5d0.png?auth_key=1878131194-302246e09acf4d63b72b323932cf2649-0-9f41534979a5bcd82cf43ee76f639666";
+        const PACK2_URL = "https://z-cdn-media.chatglm.cn/files/003a98b5-911b-4063-abdc-462129017595.png?auth_key=1878133642-592fc808dd1d481ba9aecb6ab9b96240-0-a9dc1397de01227a833a1100fa717d00";
+
+        const pack1Data = [
+            { r: 0, c: 0, text: "hahaha!" },
+            { r: 0, c: 1, text: "lagi makan!" },
+            { r: 0, c: 2, text: "lagi kesel!" },
+            { r: 0, c: 3, text: "apasiih!" },
+            { r: 1, c: 0, text: "hemm?" },
+            { r: 1, c: 1, text: "cium!" },
+            { r: 1, c: 2, text: "love you!" },
+            { r: 1, c: 3, text: "cape njrr~" },
+            { r: 2, c: 0, text: "takut!" },
+            { r: 2, c: 1, text: "semangat!" },
+            { r: 2, c: 2, text: "sedih!" },
+            { r: 2, c: 3, text: "lah?" },
+            { r: 3, c: 0, text: "dadah!" },
+            { r: 3, c: 1, text: "imutkn aku!" },
+            { r: 3, c: 2, text: "hehehe!" },
+            { r: 3, c: 3, text: "hmm..." },
+        ];
+
+        const pack2Data = [
+            { r: 0, c: 0, text: "wow hahaaa..." },
+            { r: 0, c: 1, text: "good night..." },
+            { r: 0, c: 2, text: "love you!" },
+            { r: 0, c: 3, text: "hello there!" },
+            { r: 1, c: 0, text: "oke deh!" },
+            { r: 1, c: 1, text: "makasih ya!" },
+            { r: 1, c: 2, text: "wah keren!" },
+            { r: 1, c: 3, text: "ngantuk nih~" },
+            { r: 2, c: 0, text: "bingung..." },
+            { r: 2, c: 1, text: "sabar yaa~" },
+            { r: 2, c: 2, text: "yay happy!" },
+            { r: 2, c: 3, text: "pusing deh~" },
+            { r: 3, c: 0, text: "ya ampun!" },
+            { r: 3, c: 1, text: "oops sorry!" },
+            { r: 3, c: 2, text: "bye bye!" },
+            { r: 3, c: 3, text: "alright!" },
+        ];
+
+        const grid1 = document.getElementById("grid1");
+        const grid2 = document.getElementById("grid2");
+
+        /* =========================================
+           Potong gambar dengan Canvas
+           ========================================= */
+        function sliceAndRender(imgUrl, data, containerEl) {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+
+            img.onload = function () {
+                const cols = 4, rows = 4;
+                const cellW = Math.floor(img.naturalWidth / cols);
+                const cellH = Math.floor(img.naturalHeight / rows);
+
+                data.forEach((s, i) => {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = cellW;
+                    canvas.height = cellH;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, s.c * cellW, s.r * cellH, cellW, cellH, 0, 0, cellW, cellH);
+                    const dataURL = canvas.toDataURL("image/png");
+                    buildCard(dataURL, s.text, i, containerEl);
+                });
+            };
+
+            img.onerror = function () {
+                /* Fallback: gunakan background-position CSS */
+                data.forEach((s, i) => {
+                    const bgX = (s.c / 3 * 100).toFixed(2);
+                    const bgY = (s.r / 3 * 100).toFixed(2);
+                    buildCard(null, s.text, i, containerEl, imgUrl, bgX, bgY);
+                });
+            };
+
+            img.src = imgUrl;
+        }
+
+        /* =========================================
+           Bangun kartu stiker
+           ========================================= */
+        function buildCard(dataURL, text, index, container, fallbackUrl, fallbackBgX, fallbackBgY) {
+            const card = document.createElement("article");
+            card.className = "sticker-card";
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            const imgSrc = dataURL || "";
+            const bgStyle = !dataURL && fallbackUrl
+                ? `background:url('${fallbackUrl}') 0 0/400% 400% no-repeat;background-position:${fallbackBgX}% ${fallbackBgY}%;`
+                : "";
+
+            card.innerHTML = `
+                <div class="img-wrap" style="${bgStyle}">
+                    ${dataURL ? `<img src="${imgSrc}" alt="${text}" loading="lazy">` : ""}
+                    <div class="idx">${index + 1}</div>
+                </div>
+                <div class="info">
+                    <span class="txt" title="${text}">${text}</span>
+                    <span class="copy-btn" role="button" tabindex="0" aria-label="Salin ${text}"><i class="fas fa-copy"></i></span>
+                </div>
+            `;
+
+            /* Klik gambar → lightbox */
+            const wrap = card.querySelector(".img-wrap");
+            wrap.addEventListener("click", () => {
+                openLightbox(dataURL || fallbackUrl, text, !dataURL && fallbackUrl ? `${fallbackBgX}% ${fallbackBgY}%` : null);
+            });
+
+            /* Tombol salin */
+            const copyBtn = card.querySelector(".copy-btn");
+            const doCopy = (e) => { e.stopPropagation(); copyText(text); };
+            copyBtn.addEventListener("click", doCopy);
+            copyBtn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doCopy(e); } });
+
+            container.appendChild(card);
+        }
+
+        /* =========================================
+           Lightbox
+           ========================================= */
+        const lightbox = document.getElementById("lightbox");
+        const lbImg = document.getElementById("lbImg");
+        const lbText = document.getElementById("lbText");
+
+        function openLightbox(src, text, bgPos) {
+            if (bgPos) {
+                /* Fallback mode: tampilkan gambar penuh */
+                lbImg.src = src;
+                lbImg.style.objectFit = "cover";
+                lbImg.style.objectPosition = "center";
+            } else {
+                lbImg.src = src;
+                lbImg.style.objectFit = "";
+                lbImg.style.objectPosition = "";
+            }
+            lbText.textContent = text;
+            lightbox.classList.add("active");
+        }
+
+        document.getElementById("lbClose").addEventListener("click", () => lightbox.classList.remove("active"));
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("active"); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.classList.remove("active"); });
+
+        /* =========================================
+           Salin teks ke clipboard
+           ========================================= */
+        let toastTimer = null;
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => showToast(`"${text}" disalin!`)).catch(() => {
+                const ta = document.createElement("textarea");
+                ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+                document.body.appendChild(ta); ta.select();
+                document.execCommand("copy"); document.body.removeChild(ta);
+                showToast(`"${text}" disalin!`);
+            });
+        }
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        /* =========================================
+           Navigasi tab
+           ========================================= */
+        const navBtns = document.querySelectorAll(".pack-nav button");
+        const pack1Sec = document.getElementById("pack1");
+        const pack2Sec = document.getElementById("pack2");
+
+        navBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                navBtns.forEach(b => { b.classList.remove("active-warm", "active-cool"); });
+
+                const target = btn.dataset.target;
+                if (target === "all") {
+                    btn.classList.add("active-warm");
+                    pack1Sec.classList.remove("hidden");
+                    pack2Sec.classList.remove("hidden");
+                } else if (target === "pack1") {
+                    btn.classList.add("active-warm");
+                    pack1Sec.classList.remove("hidden");
+                    pack2Sec.classList.add("hidden");
+                } else {
+                    btn.classList.add("active-cool");
+                    pack1Sec.classList.add("hidden");
+                    pack2Sec.classList.remove("hidden");
+                }
+
+                /* Scroll ke bagian yang ditampilkan */
+                const visible = target === "all" ? pack1Sec : document.getElementById(target);
+                visible.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+
+        /* =========================================
+           Muat kedua pack
+           ========================================= */
+        sliceAndRender(PACK1_URL, pack1Data, grid1);
+        sliceAndRender(PACK2_URL, pack2Data, grid2);
+    </script>
+</body>
+</html>
